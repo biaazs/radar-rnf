@@ -1,0 +1,9 @@
+id;historia;criterios
+US01;Como paciente, quero agendar uma consulta pelo celular de forma rápida, para não precisar ir até a clínica.;
+US02;Como paciente idoso, quero receber um lembrete da consulta, para não esquecer o horário.;O lembrete é enviado 24 horas antes da consulta.
+US03;Como estagiário, quero acessar o prontuário do paciente e registrar a evolução do atendimento, para acompanhar o tratamento.;
+US04;Como professor supervisor, quero aprovar os registros dos estagiários, para garantir a qualidade do atendimento.;O professor vê a lista de registros pendentes; O professor pode aprovar ou devolver com comentário.
+US05;Como recepcionista, quero ver a agenda do dia de forma simples e intuitiva.;
+US06;Como coordenador, quero exportar relatórios de atendimentos para o sistema da universidade, para prestar contas à reitoria.;
+US07;Quero que o sistema seja seguro e não caia nos períodos de matrícula.;
+US08;Como paciente, quero cancelar ou remarcar minha consulta, para liberar o horário para outra pessoa.;O paciente só pode cancelar até 12 horas antes; O horário liberado volta para a agenda.
