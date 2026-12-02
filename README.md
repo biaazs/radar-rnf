@@ -20,54 +20,53 @@ O Radar RNF recebe um backlog (arquivo CSV) e, para cada história:
 
 ## Estrutura
 
-| Arquivo | O que faz |
-|---|---|
-| `radar.py` | Programa principal |
-| `avaliar.py` | Mede a validação humana |
-| `radar_rnf/qualidade.py` | Características da ISO/IEC 25010 + palavras-pista |
-| `radar_rnf/linter.py` | Verificações sem IA |
-| `radar_rnf/ia.py` | Prompt, chamada ao Gemini e guarda-corpos |
-| `radar_rnf/relatorio.py` | Métricas, matriz e arquivos de saída |
-| `exemplos/backlog_clinica.csv` | Backlog de exemplo (clínica-escola) |
-| `tests/test_radar.py` | Testes automatizados (pytest) |
-| `demo_colab.ipynb` | Demonstração pronta para o Google Colab |
+```
+radar.py                  -> programa principal
+avaliar.py                -> mede a validação humana
+radar_rnf/qualidade.py    -> características da ISO/IEC 25010 + palavras-pista
+radar_rnf/linter.py       -> verificações sem IA
+radar_rnf/ia.py           -> prompt, chamada ao Gemini e guarda-corpos
+radar_rnf/relatorio.py    -> métricas, matriz e arquivos de saída
+exemplos/backlog_clinica.csv -> backlog de exemplo (clínica-escola)
+tests/test_radar.py       -> testes automatizados (pytest)
+demo_colab.ipynb          -> demonstração pronta para o Google Colab
+```
 
 ## Como verificar o funcionamento
 
 ### Opção 1 — Google Colab (mais fácil, nada para instalar)
 
-Abra https://colab.research.google.com/github/biaazs/radar-rnf/blob/main/demo_colab.ipynb e rode as células de cima para baixo.
+Abra: `https://colab.research.google.com/github/SEU_USUARIO/radar-rnf/blob/main/demo_colab.ipynb`
+e rode as células de cima para baixo.
 
 ### Opção 2 — No computador
 
-Requer Python 3.10 ou mais novo. No terminal, dentro da pasta do projeto:
+Requer Python 3.10 ou mais novo.
 
-    pip install -r requirements.txt
-    python -m pytest -v
-    python radar.py exemplos/backlog_clinica.csv --sem-ia
+```bash
+pip install -r requirements.txt
+python -m pytest -v                                   # testes
+python radar.py exemplos/backlog_clinica.csv --sem-ia # só o linter (não precisa de chave)
 
-O segundo comando roda os testes. O terceiro roda só o linter e não precisa de chave.
-
-Para rodar com IA, crie uma chave gratuita em https://aistudio.google.com/apikey e depois:
-
-    export GEMINI_API_KEY="sua-chave"
-    python radar.py exemplos/backlog_clinica.csv
-
-No Windows (PowerShell), troque a primeira linha por: `$env:GEMINI_API_KEY="sua-chave"`
+# com IA: chave gratuita em https://aistudio.google.com/apikey
+export GEMINI_API_KEY="sua-chave"        # no Windows (PowerShell): $env:GEMINI_API_KEY="sua-chave"
+python radar.py exemplos/backlog_clinica.csv
+```
 
 Os resultados ficam na pasta `saida/`:
-
 - `relatorio.md` — relatório completo
 - `sugestoes_para_revisao.csv` — preencha a coluna `decisao` com aceito / ajustado / rejeitado
 - `resultado.json` — dados brutos
 
-Depois da revisão, rode: `python avaliar.py saida/sugestoes_para_revisao.csv`
+Depois da revisão: `python avaliar.py saida/sugestoes_para_revisao.csv`
 
 ### Usar com outro backlog
 
 Crie um CSV separado por `;` com as colunas `id;historia;criterios` e rode:
 
-    python radar.py meu_backlog.csv --contexto "Descrição curta do sistema"
+```bash
+python radar.py meu_backlog.csv --contexto "Descrição curta do sistema"
+```
 
 O modelo de IA pode ser trocado com a variável `RADAR_MODELO` (padrão: `gemini-flash-latest`; se o nome não existir, a ferramenta escolhe outro modelo *flash* disponível).
 
